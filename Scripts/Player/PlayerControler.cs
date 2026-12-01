@@ -15,34 +15,41 @@ public class PlayerController : MonoBehaviour
 
     void Update()
     {
+        if (Time.timeScale == 0f)
+        {
+            isDragging = false;   // annule un glissement en cours
+            return;
+        }
+
         if (Input.touchCount == 0) return;
 
-        Touch touch = Input.GetTouch(0);
-        Vector3 touchPos = cam.ScreenToWorldPoint(touch.position);
-        touchPos.z = 0f;
 
-        switch (touch.phase)
-        {
-            case TouchPhase.Began:
-                if (col.OverlapPoint(touchPos))
-                {
-                    isDragging = true;
-                    offset = transform.position - touchPos;
-                }
-                break;
+            Touch touch = Input.GetTouch(0);
+            Vector3 touchPos = cam.ScreenToWorldPoint(touch.position);
+            touchPos.z = 0f;
 
-            case TouchPhase.Moved:
-            case TouchPhase.Stationary:
-                if (isDragging)
-                    transform.position = ClampToScreen(touchPos + offset);
-                break;
+            switch (touch.phase)
+            {
+                case TouchPhase.Began:
+                    if (col.OverlapPoint(touchPos))
+                    {
+                        isDragging = true;
+                        offset = transform.position - touchPos;
+                    }
+                    break;
 
-            case TouchPhase.Ended:
-            case TouchPhase.Canceled:
-                isDragging = false;
-                break;
+                case TouchPhase.Moved:
+                case TouchPhase.Stationary:
+                    if (isDragging)
+                        transform.position = ClampToScreen(touchPos + offset);
+                    break;
+
+                case TouchPhase.Ended:
+                case TouchPhase.Canceled:
+                    isDragging = false;
+                    break;
+            }
         }
-    }
 
     private Vector3 ClampToScreen(Vector3 pos)
     {

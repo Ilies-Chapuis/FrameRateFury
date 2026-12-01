@@ -30,11 +30,19 @@ public class GameManager : MonoBehaviour
     private void OnEnable()
     {
         if (playerHealth != null) playerHealth.OnDied += HandlePlayerDied;
+        GameEvents.PauseChanged += HandlePauseChanged;
     }
 
     private void OnDisable()
     {
         if (playerHealth != null) playerHealth.OnDied -= HandlePlayerDied;
+        GameEvents.PauseChanged -= HandlePauseChanged;
+    }
+
+    private void HandlePauseChanged(bool paused)
+    {
+        if (paused && State == GameState.Playing) State = GameState.Paused;
+        else if (!paused && State == GameState.Paused) State = GameState.Playing;
     }
 
     private void OnDestroy()

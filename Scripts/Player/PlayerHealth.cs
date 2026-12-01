@@ -16,7 +16,7 @@ public class PlayerHealth : MonoBehaviour
     public int MaxHp => maxHp;
     public bool IsInvincible { get; private set; }
 
-    // Écouté par le GameManager (pas par le HUD, qui passe par GameEvents)
+    // Écouté par le GameManager
     public event Action OnDied;
 
     private WaitForSeconds blinkWait;
@@ -30,7 +30,7 @@ public class PlayerHealth : MonoBehaviour
 
     private void Start()
     {
-        // Valeur de départ pour le HUD (il s'est abonné dans son OnEnable)
+        // Valeur de départ pour le HUD
         GameEvents.RaiseHealthChanged(CurrentHp, maxHp);
     }
 

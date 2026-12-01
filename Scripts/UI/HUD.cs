@@ -20,6 +20,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private Sprite heartFull;
     [SerializeField] private Sprite heartHalf;
     [SerializeField] private Sprite heartEmpty;
+    [SerializeField] private GameObject debugInfo;
 
     private float timer;
 
@@ -44,6 +45,7 @@ public class HUD : MonoBehaviour
         // Valeurs de départ, en attendant les premiers événements
         OnScoreChanged(0);
         OnWaveChanged(1);
+        debugInfo.SetActive(PlayerPrefs.GetInt(OptionsMenu.DebugKey, 1) == 1);
     }
 
     void Update()

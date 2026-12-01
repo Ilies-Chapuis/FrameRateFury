@@ -13,6 +13,12 @@ public class SafeAreaFitter : MonoBehaviour
         Apply();
     }
 
+    void OnEnable()
+    {
+        rectTransform = GetComponent<RectTransform>();
+        Apply();
+    }
+
     void Update()
     {
         // Réapplique seulement si quelque chose a changé (rotation, autre appareil simulé)
